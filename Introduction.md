@@ -1,0 +1,95 @@
+# Introduction
+
+## What is an assertion?
+
+An assertion is a condition that must be satisfied during runtime in order to proceed correctly. If an assertion is not satisfied, the program stops and reports failure. This can be used to help bring problems in your code to light.
+
+## How to use GMAssert
+
+### Basic Usage
+
+Here is an example of one of the most common GMAssert assertions, `assert_equal(got, expected, [msg])`:
+```
+assert_equal(name, "Alice", "Name is wrong!");
+```
+
+- The first argument (`got`) represents the value that you wish to check the validity of.
+- The second argument (`expected`) represents the correct reference value.
+- The last argument (`[msg]`) is an optional message that helps remind you of what has gone wrong if the assertion is not satisfied. If left unspecified, a default error message will be shown.
+
+If the assertion is satisfied, then nothing happens. Otherwise, an error message similar to the following would appear, indicating what has gone wrong, the expected value and the value received by the assertion:
+
+```
+
+___________________________________________
+############################################################################################
+FATAL ERROR in Room Creation Code for room rm_test
+
+Name is wrong!
+
+Expected: (string)
+"Alice"
+
+Got: (string)
+"Bob"
+
+
+ at gml_Script___gma_assert_error__ (line 11) -       show_error(msg, true);
+############################################################################################
+--------------------------------------------------------------------------------------------
+stack frame is
+gml_Script___gma_assert_error__ (line 11)
+called from - gml_Script_assert_equal (line 23) -     __gma_assert_error__(msg, argument[1], argument[0]);
+called from - gml_Room_rm_test_Create (line 3) -        assert_equal(name, "Alice", "Name is wrong!");
+
+```
+
+For a full list of available assertions, please see [Function Listings](Function-Listings).
+
+### Use Case 1: Automated Test Suites
+
+Assertions can be run in series to create a test suite. This can help you automatically check the functionality of your code against known examples.
+
+**Example:** You have just created a script that shuffles the contents of an array, but are unsure whether it behaves as expected. This can be checked by running the following:
+
+```
+// Setting up a test
+var array = array_create(6);
+for (var i = 0; i < 6; i++) {
+  array[i] = i;
+}
+array_shuffle(array);
+// Running the test
+assert_equal(array_length_1d(array), 6, "The shuffle changed the array's size!");
+for (var i = 0; i < 6; i++) {
+  assert_contains(array, i, "The shuffle lost entries!");
+}
+```
+
+### Use Case 2: Diagnosing Runtime Errors
+
+You can also use assertions to help diagnose runtime errors. Place assertions in front of the error-inducing line checking for likely causes, [set the breakpoint hook](Using-the-Breakpoint-Hook#adding-a-breakpoint), and run the project under debug mode (F6).
+
+**Example:** A line of code is raising errors about an unknown instance.
+```
+draw_text(x, y, "Ammo: " + string(gun.ammo));
+```
+You can try to diagnose this by checking for `noone` and verifying `instance_exists()` as assertions:
+```
+assert_not_equal(gun, noone, "gun should not be noone!");
+assert(instance_exists(gun), "gun no longer exists!");
+draw_text(x, y, "Ammo: " + string(gun.ammo));
+```
+If either assertion fails, the debugger would stop and allow you time to explore the runtime state at that point for potential causes.
+
+## Reading Debug Values
+
+When an assertion failure message appears, the expected and gotten values will appear in a detailed debug format.
+
+- Any decimal number: Scientific notation with up to 15 significant digits (Example: `3.675`)
+- Any integer: The digits in order, same as what `string()` would have returned (Example: `365`)
+- String: The characters in order, between double quotes (Example: `"Alice and Bob"`)
+  - **Special note:** If the string contains double quote characters, they appear in double (Example: `The "quick" brown fox` is displayed as `"The ""quick"" brown fox"`)
+- 1D array: The array's content appears in a comma-separated list between square brackets (Example: `[1, 2, "three"]`)
+- 2D array: Same as 1D array, except the rows are also separated by semicolons (Example: `["Alice", 32, 51; "Bob", 48, 27]`)
+- Undefined: An empty string
