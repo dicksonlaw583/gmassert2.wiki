@@ -86,10 +86,15 @@ If either assertion fails, the debugger would stop and allow you time to explore
 
 When an assertion failure message appears, the expected and gotten values will appear in a detailed debug format.
 
-- Any decimal number: Scientific notation with up to 15 significant digits (Example: `3.675`)
-- Any integer: The digits in order, same as what `string()` would have returned (Example: `365`)
-- String: The characters in order, between double quotes (Example: `"Alice and Bob"`)
-  - **Special note:** If the string contains double quote characters, they appear in double (Example: `The "quick" brown fox` is displayed as `"The ""quick"" brown fox"`)
-- 1D array: The array's content appears in a comma-separated list between square brackets (Example: `[1, 2, "three"]`)
-- 2D array: Same as 1D array, except the rows are also separated by semicolons (Example: `["Alice", 32, 51; "Bob", 48, 27]`)
-- Undefined: An empty string
+- Strings, real-valued integers, infinity and NaN, arrays, non-constructor structs: Same notation as standard GMS 2.3 GML literal syntax (Examples: `"Hello world!"` `365` `-infinity` `[1, 2, 3]` `{x: 5, y: 6, z: 7}`)
+- Real-valued decimal number: Scientific notation with up to 15 significant digits (Example: `3.675`)
+- 64-bit or 32-bit integer: Same as real-valued integers, but enclosed by brackets and preceded by the actual type (Example: `int64(642)` `int32(2)`)
+- Pointers: Hexadecimal value enclosed by `ptr()` (Example: `ptr($3f)`)
+- Constructor-made structs: Same as non-constructor structs, but enclosed by another set of brackets and preceded by the constructor's name (Example: `Vector2({x: 0, y: 0})`)
+- "Hard booleans" (i.e. those that `is_bool()` would return true on): `bool(true)` for true and `bool(false)` for false.
+
+Some assertions also accept data structure IDs. For those that do, here is their debug format:
+
+- Lists: Comma-separated content, enclosed by `list()` (Example: `list(1, 2, 3)`)
+- Maps: Comma-separated key:value pairs, enclosed by `map()` (Example: `map("x": 3, "y": 4, "z": 5)`)
+- Grids: Comma-separated content in row-major order, rows separated by semicolons, enclosed by `grid()` (Example: `grid(1, 2, 3; 4, 5, 6; 7, 8, 9)`)
