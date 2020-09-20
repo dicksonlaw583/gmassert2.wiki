@@ -1,6 +1,6 @@
 # Configurations
 
-You can change these configurations in the macros attached to the extension's `GMAssert.ext` placeholder file.
+You can change these configurations in `__GMA_SETTINGS__`.
 
 ## `GMASSERT_ENABLED`
 
