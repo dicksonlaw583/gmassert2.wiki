@@ -92,6 +92,7 @@ When an assertion failure message appears, the expected and gotten values will a
 - Pointers: Hexadecimal value enclosed by `ptr()` (Example: `ptr($3f)`)
 - Constructor-made structs: Same as non-constructor structs, but enclosed by another set of brackets and preceded by the constructor's name (Example: `Vector2({x: 0, y: 0})`)
 - "Hard booleans" (i.e. those that `is_bool()` would return true on): `bool(true)` for true and `bool(false)` for false.
+- References: Numeric value enclosed by `ref()` (Example: `ref(100000)`)
 
 Some assertions also accept data structure IDs. For those that do, here is their debug format:
 
