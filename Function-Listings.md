@@ -142,6 +142,26 @@ assert_less_than_or_equal(dcos(220), 0); //Assertion OK
 assert_less_than_or_equal(dcos(330), 0); //Assertion failed
 ```
 
+### `assert_in_range(got, lower, upper, [msg])`
+
+Assert that the gotten expression is within the inclusive range between `lower` and `upper`.
+
+**Example**
+```
+assert_in_range(pi, 3, 4); //Assertion OK
+assert_in_range(exp(1), 3, 4); //Assertion failed
+```
+
+### `assert_not_in_range(got, lower, upper, [msg])`
+
+Assert that the gotten expression is not within the inclusive range between `lower` and `upper`.
+
+**Example**
+```
+assert_not_in_range(sin(pi/4), 0, 1/2); //Assertion OK
+assert_not_in_range(sin(pi/8), 0, 1/2); //Assertion failed
+```
+
 ## Type Checking
 
 ### `assert_is_string(got, [msg])`
@@ -355,26 +375,6 @@ assert_isnt_instance_of(myNode, "Node"); //Assertion failed
 ```
 
 ## Set Operations
-
-### `assert_in_range(got, lower, upper, [msg])`
-
-Assert that the gotten expression is within the inclusive range between `lower` and `upper`.
-
-**Example**
-```
-assert_in_range(pi, 3, 4); //Assertion OK
-assert_in_range(exp(1), 3, 4); //Assertion failed
-```
-
-### `assert_not_in_range(got, lower, upper, [msg])`
-
-Assert that the gotten expression is not within the inclusive range between `lower` and `upper`.
-
-**Example**
-```
-assert_not_in_range(sin(pi/4), 0, 1/2); //Assertion OK
-assert_not_in_range(sin(pi/8), 0, 1/2); //Assertion failed
-```
 
 ### `assert_contains(got, content, [msg])`
 
