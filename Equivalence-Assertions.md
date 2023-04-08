@@ -1,6 +1,19 @@
 # Equivalence Assertions
 
-These assertions from `GMAssert_Equivalence` compare the incoming value against a single expected value, checking for exact or approximate equivalence.
+These assertions from `GMAssert_Equivalence` compare the incoming value against an expected value, checking for exact or approximate equivalence.
+
+**Tip:** You can use array or struct literals to check multiple values at a time using `assert_equal` or `assert_equalish`. Example:
+
+```gml
+var foo = 5;
+var bar = "bar";
+var baz = true;
+
+assert_equal([foo, bar, baz], [5, "bar", true]); //Assertion OK
+assert_equalish({a: foo, b: bar, c: baz}, {a: 5, b: "bar", c: true}); //Assertion OK
+assert_equal([foo, bar, baz], [6, "car", false]); //Assertion failed
+assert_equalish({a: foo, b: bar, c: baz}, {a: 6, b: "car", c: false}); //Assertion failed
+```
 
 ## `assert_equal(got, expected, [msg])`
 

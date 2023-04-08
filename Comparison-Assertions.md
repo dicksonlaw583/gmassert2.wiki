@@ -1,6 +1,21 @@
 # Comparison Assertions
 
-These assertions from `GMAssert_Comparison` compare the incoming value against a single expected value using `<`, `>`, `<=` or `>=` comparisons.
+These assertions from `GMAssert_Comparison` compare the incoming real, string, array, or struct value against an expected value using `<`, `>`, `<=` or `>=` comparisons.
+
+**Tip:** You can use array or struct literals to make several comparisons in parallel. Example:
+
+```gml
+var foo = 5;
+var bar = 50;
+
+assert_greater_than([foo, bar], [4, 40]); //Assertion OK
+assert_greater_than_or_equal({a: foo, b: bar}, {a: 4, b: 40}); //Assertion OK
+assert_in_range([foo, bar], [4, 40], [6, 60]); //Assertion OK
+
+assert_less_than([foo, bar], [4, 40]); //Assertion failed --- both comparisons failed
+assert_less_than_or_equal({a: foo, b: bar}, {a: 4, b: 60}); //Assertion failed --- one or more comparisons failed
+assert_not_in_range([foo, bar], [6, 60], [7, 70]); //Assertion failed --- both comparisons out of range
+```
 
 ## `assert_greater_than(got, expected, [msg])`
 
