@@ -45,6 +45,20 @@ assert_equalish(math_get_epsilon(), 0); //Assertion OK
 assert_equalish(0.1, 0); //Assertion failed
 ```
 
+### `assert_is(got, expected, [msg])`
+
+Assert that the gotten expression is exactly equal to the expected expression (as compared using `==`).
+
+**Example**
+```
+var arrayA = [5, 5];
+var arrayB = [8, 8];
+var arrayC = [5, 5];
+assert_is(arrayA, arrayA); //Assertion OK
+assert_is(arrayA, arrayB); //Assertion failed
+assert_is(arrayA, arrayC); //Assertion STILL failed --- arrayA and arrayC are not the same array!
+```
+
 ### `assert_not_equal(got, expected, [msg])`
 
 Assert that the gotten expression is not equal to the expected expression.
